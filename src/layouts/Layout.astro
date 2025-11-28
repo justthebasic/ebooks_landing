@@ -1,0 +1,66 @@
+---
+// Otimização para SEO e Ads
+const title = "Oportunidade Única | O Arsenal Completo Para Seu Negócio";
+const description = "Domine validação, otimização e vendas com o método exato que transforma negócios em máquinas de lucro. Oferta por tempo limitado.";
+const canonicalURL = Astro.url.origin; // URL canônica da sua página
+const imageUrl = `${Astro.url.origin}../assets/capa-ecommerce.png`; // Imagem para compartilhamento
+
+// Schema.org JSON-LD para SEO Avançado (ajuda o Google a entender sua oferta)
+const schema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "O Arsenal Completo Para Seu Negócio",
+  "description": description,
+  "image": imageUrl,
+  "brand": {
+    "@type": "Brand",
+    "name": "Seu Nome/Sua Marca" // <-- MUDE AQUI
+  },
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "BRL",
+    "price": "79.99",
+    "url": canonicalURL,
+    "availability": "https://schema.org/InStock",
+    "priceValidUntil": new Date(new Date().setHours(23, 59, 59, 999)).toISOString(),
+    "seller": {
+      "@type": "Organization",
+      "name": "Seu Nome/Sua Marca" // <-- MUDE AQUI
+    }
+  }
+};
+---
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalURL} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:locale" content="pt_BR" />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700;900&display=swap" rel="stylesheet">
+
+    <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+    
+    </head>
+<body class="font-poppins bg-dark text-gray-200 bg-gradient-to-br from-dark via-[#0a0400] to-dark animate-background-pan">
+    <slot />
+</body>
+</html>
