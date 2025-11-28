@@ -1,0 +1,64 @@
+---
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+
+const testimonials = [
+    {
+        quote: "Eu estava perdido, sem saber como validar meu produto. O ebook de validação foi um divisor de águas. Investi R$100 em anúncios e fechei R$1.200 em vendas na primeira semana.",
+        avatar: "https://i.pravatar.cc/150?img=12",
+        name: "Carlos Silva",
+        result: "Retorno de 12x sobre o investimento"
+    },
+    {
+        quote: "Minha loja online tinha visitas, mas poucas vendas. Com as dicas do ebook de otimização, mudei 3 elementos na página e minha taxa de conversão simplesmente triplicou.",
+        avatar: "https://i.pravatar.cc/150?img=35",
+        name: "Mariana Andrade",
+        result: "Conversão aumentada em 300%"
+    },
+    {
+        quote: "A clareza que o material me deu sobre escalar com produtos ou serviços foi incrível. Reestruturei minha oferta e hoje tenho um negócio muito mais lucrativo e com menos dor de cabeça.",
+        avatar: "https://i.pravatar.cc/150?img=68",
+        name: "Pedro Martins",
+        result: "Dobrou o lucro em 2 meses"
+    }
+]
+---
+<section id="testimonials" class="py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-5">
+        <h2 class="text-4xl md:text-5xl font-black text-center uppercase mb-16">
+            Quem aplicou, <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-gold">teve resultado</span>
+        </h2>
+        
+        <div class="max-w-4xl mx-auto mb-20">
+            <div class="bg-black border border-zinc-800 rounded-2xl p-5 shadow-lg">
+                <div class="aspect-video bg-dark-section rounded-lg flex items-center justify-center cursor-pointer group">
+                    <Icon name="rocket" className="w-24 h-24 text-primary opacity-50 group-hover:opacity-100 group-hover:scale-110 transition-all" />
+                </div>
+            </div>
+            <p class="text-center mt-4 text-gray-400">Assista como o João saiu de R$0 a R$10k em 30 dias com o método.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {testimonials.map(testimonial => (
+                <div class="bg-dark-section rounded-2xl p-8 flex flex-col border-l-4 border-primary">
+                    <p class="text-gray-300 italic flex-grow mb-6">"{testimonial.quote}"</p>
+                    <div class="flex items-center gap-4 mt-auto">
+                        <img src={testimonial.avatar} alt={`Foto de ${testimonial.name}`} loading="lazy" class="w-14 h-14 rounded-full object-cover border-2 border-primary" />
+                        <div>
+                            <strong class="text-white">{testimonial.name}</strong>
+                            <span class="block text-sm font-bold text-green-guarantee">{testimonial.result}</span>
+                        </div>
+                    </div>
+                </div>
+            ))}
+        </div>
+        <div class="text-center mt-16">
+            <Button 
+                href="#value-stack"
+                id="cta-testimonials"
+                text="QUERO TER RESULTADOS ASSIM"
+                subtitle="Junte-se a centenas de empreendedores"
+            />
+        </div>
+    </div>
+</section>

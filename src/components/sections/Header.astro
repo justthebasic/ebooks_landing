@@ -1,0 +1,32 @@
+---
+import UrgencyCountdown from '../react/UrgencyCountdown.jsx';
+import Button from '../ui/Button.astro';
+---
+<header class="text-center pt-20 pb-16 md:pb-32 overflow-hidden">
+    <div class="max-w-5xl mx-auto px-5">
+        <p class="font-bold text-gold mb-2">OPORTUNIDADE DE LANÇAMENTO</p>
+        <h1 class="text-4xl sm:text-5xl md:text-6xl font-black uppercase text-white" style={{ textShadow: '0 0 20px rgba(255, 77, 0, 0.3)' }}>
+            Destrave o <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-gold">Arsenal Completo</span> para escalar seu negócio
+        </h1>
+        <p class="max-w-3xl mx-auto text-lg md:text-xl mt-5 mb-10 text-gray-300">
+            A oportunidade única de dominar validação, otimização e vendas com o método exato que tira negócios da inércia e os transforma em máquinas de lucro.
+        </p>
+
+        <UrgencyCountdown client:load />
+
+        <div class="mt-12">
+            <Button 
+                href="#value-stack"
+                id="cta-hero-main"
+                text="GARANTIR MINHA VAGA AGORA"
+                subtitle="Vagas com Bônus Quase Esgotadas!"
+            />
+        </div>
+
+        <div class="mt-20 flex justify-center items-center gap-x-[-50px] sm:gap-x-[-80px] md:gap-x-[-100px] [perspective:2000px] flex-wrap">
+            <img src="../assets/capa-produtos-servicos.png" alt="Capa Ebook Produtos vs. Serviços" loading="lazy" class="w-[150px] sm:w-[250px] rounded-md shadow-2xl transition-transform duration-500 ease-in-out md:transform-gpu md:translateX-[50%] md:rotate-y-[30deg] z-0"/>
+            <img src="../assets/capa-ecommerce.png" alt="Capa Ebook Otimização de Ecommerce" loading="lazy" class="w-[180px] sm:w-[300px] rounded-md shadow-2xl transition-transform duration-500 ease-in-out md:transform-gpu md:scale-125 z-10"/>
+            <img src="../assets/capa-facebook-ads.png" alt="Capa Ebook Validação com Facebook Ads" loading="lazy" class="w-[150px] sm:w-[250px] rounded-md shadow-2xl transition-transform duration-500 ease-in-out md:transform-gpu md:translateX-[-50%] md:rotate-y-[-30deg] z-0"/>
+        </div>
+    </div>
+</header>

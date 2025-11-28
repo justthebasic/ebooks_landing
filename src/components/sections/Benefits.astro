@@ -1,0 +1,62 @@
+---
+import Icon from '../ui/Icon.astro';
+
+// Adicione "as const" aqui no final da declaração do array
+const benefitsData = [
+  {
+    imgSrc: "../assets/capa-facebook-ads.png",
+    imgAlt: "Capa Ebook Validação com Facebook Ads",
+    title: "Validação com Facebook Ads",
+    points: [
+      { icon: "bullseye", text: "<strong>Validação de Ofertas:</strong> Aprenda a testar suas ideias com R$10 por dia e descubra o que seu público realmente quer comprar." },
+      { icon: "chart-line", text: "<strong>Anúncios de Baixo Custo:</strong> Crie campanhas que vendem sem precisar de um orçamento gigante, otimizando cada centavo." },
+      { icon: "users", text: "<strong>Encontre o Público Certo:</strong> Segmente com precisão e pare de gastar dinheiro com quem nunca vai comprar de você." },
+    ]
+  },
+  {
+    imgSrc: "../assets/capa-ecommerce.png",
+    imgAlt: "Capa Ebook Otimização de Ecommerce",
+    title: "Otimização de Ecommerce",
+    points: [
+      { icon: "rocket", text: "<strong>Conversão Extrema:</strong> Aplique 3 ajustes simples na sua página de produto que podem dobrar suas vendas em 48 horas." },
+      { icon: "chart-line", text: "<strong>Recuperação de Carrinhos:</strong> Um script pronto para recuperar até 30% dos carrinhos abandonados de forma automática." },
+      { icon: "users", text: "<strong>Experiência Mobile:</strong> Otimize sua loja para o celular e transforme visitantes em clientes fiéis." },
+    ]
+  },
+  {
+    imgSrc: "../assets/capa-produtos-servicos.png",
+    imgAlt: "Capa Ebook Produtos vs. Serviços",
+    title: "Produtos vs. Serviços",
+    points: [
+      { icon: "bullseye", text: "<strong>Decisão Estratégica:</strong> Entenda o modelo de negócio ideal para você, evitando meses de trabalho na direção errada." },
+      { icon: "chart-line", text: "<strong>Escala e Lucratividade:</strong> Descubra como escalar sua operação, seja com produtos digitais ou serviços de alto valor." },
+      { icon: "users", text: "<strong>Fluxo de Caixa:</strong> Domine o financeiro e saiba quando reinvestir para um crescimento acelerado e seguro." },
+    ]
+  }
+] as const; // <--- ADICIONE ISSO AQUI
+---
+
+<section id="benefits" class="py-20 md:py-28">
+    <div class="max-w-6xl mx-auto px-5">
+        <h2 class="text-4xl md:text-5xl font-black text-center uppercase mb-16">
+            O que você vai <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-gold">dominar</span>
+        </h2>
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+            {benefitsData.map(card => (
+                <div class="bg-dark-section border border-zinc-800 rounded-2xl p-8 transition-all duration-300 hover:transform hover:-translate-y-2 hover:shadow-2xl hover:shadow-primary/20">
+                    <img src={card.imgSrc} alt={card.imgAlt} loading="lazy" class="w-40 mx-auto rounded-md mb-6"/>
+                    <h3 class="text-2xl font-bold text-center text-white mb-6">{card.title}</h3>
+                    <ul class="space-y-4">
+                        {card.points.map(point => (
+                            <li class="flex items-start gap-4">
+                                {/* Agora o TypeScript sabe que point.icon é do tipo correto */}
+                                <Icon name={point.icon} className="w-6 h-6 text-primary mt-1 shrink-0" />
+                                <p class="text-gray-300" set:html={point.text}></p>
+                            </li>
+                        ))}
+                    </ul>
+                </div>
+            ))}
+        </div>
+    </div>
+</section>

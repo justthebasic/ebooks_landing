@@ -1,0 +1,18 @@
+---
+interface Props {
+  href: string;
+  id: string; // ID para rastreamento de conversões
+  text: string;
+  subtitle?: string;
+}
+
+const { href, id, text, subtitle } = Astro.props;
+---
+<a 
+  href={href}
+  id={id}
+  class="inline-block py-5 px-12 rounded-full text-white font-bold text-lg uppercase text-center transition-all duration-300 ease-in-out bg-gradient-to-r from-primary via-secondary to-primary bg-[size:200%_100%] animate-pulse-glow hover:scale-105 hover:animate-none hover:shadow-2xl hover:shadow-secondary/50"
+>
+  {text}
+  {subtitle && <span class="block text-xs font-normal opacity-90 mt-1 normal-case">{subtitle}</span>}
+</a>

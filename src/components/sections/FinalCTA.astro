@@ -1,0 +1,20 @@
+---
+import Button from '../ui/Button.astro';
+import { Fragment } from 'astro/jsx-runtime';
+---
+<section class="bg-black py-20 md:py-28 text-center">
+    <div class="max-w-3xl mx-auto px-5">
+        <h2 class="text-4xl md:text-5xl font-black uppercase">
+            Sua <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-gold">ÚLTIMA CHANCE</span> de entrar com preço de lançamento
+        </h2>
+        <p class="text-lg text-gray-400 my-8">
+            Esta oferta não estará disponível para sempre. Após o cronômetro zerar, o preço irá aumentar. Não perca a chance de ter o arsenal completo que seu negócio precisa.
+        </p>
+        <Button 
+            href="#value-stack"
+            id="cta-final"
+            text="SIM, EU QUERO TRANSFORMAR MEU NEGÓCIO"
+            subtitle="A Oferta Termina em Breve!"
+        />
+    </div>
+</section>

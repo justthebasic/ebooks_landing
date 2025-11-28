@@ -1,0 +1,61 @@
+---
+import Button from '../ui/Button.astro';
+import Icon from '../ui/Icon.astro';
+---
+<section id="value-stack" class="bg-dark-section py-20 md:py-28">
+    <div class="max-w-4xl mx-auto px-5">
+        <h2 class="text-4xl md:text-5xl font-black text-center uppercase mb-16">
+            Tudo o que você leva <span class="bg-clip-text text-transparent bg-gradient-to-r from-primary to-gold">Hoje</span>
+        </h2>
+        <div class="bg-dark border border-zinc-800 rounded-2xl p-8 md:p-12">
+            <div class="space-y-5">
+                <div class="flex items-center gap-5 p-4 border-b border-zinc-800">
+                    <Icon name="rocket" className="w-8 h-8 text-green-guarantee shrink-0" />
+                    <div>
+                        <h4 class="font-bold text-lg text-white">Ebook: Validação com Facebook Ads</h4>
+                        <p class="text-sm text-gray-400">O guia para criar campanhas lucrativas com baixo orçamento.</p>
+                    </div>
+                    <span class="ml-auto font-bold text-gray-500 line-through shrink-0">R$ 39,99</span>
+                </div>
+                <div class="flex items-center gap-5 p-4 border-b border-zinc-800">
+                    <Icon name="rocket" className="w-8 h-8 text-green-guarantee shrink-0" />
+                    <div>
+                        <h4 class="font-bold text-lg text-white">Ebook: Otimização de Ecommerce</h4>
+                        <p class="text-sm text-gray-400">Transforme sua loja em uma máquina de conversão.</p>
+                    </div>
+                    <span class="ml-auto font-bold text-gray-500 line-through shrink-0">R$ 39,99</span>
+                </div>
+                <div class="flex items-center gap-5 p-4 border-b border-zinc-800">
+                    <Icon name="rocket" className="w-8 h-8 text-green-guarantee shrink-0" />
+                    <div>
+                        <h4 class="font-bold text-lg text-white">Ebook: Produtos vs. Serviços</h4>
+                        <p class="text-sm text-gray-400">A decisão estratégica para escalar seu negócio.</p>
+                    </div>
+                    <span class="ml-auto font-bold text-gray-500 line-through shrink-0">R$ 39,99</span>
+                </div>
+                <div class="flex items-center gap-5 p-4">
+                    <Icon name="rocket" className="w-8 h-8 text-gold shrink-0" />
+                    <div>
+                        <h4 class="font-bold text-lg text-gold">BÔNUS DE AÇÃO RÁPIDA</h4>
+                        <p class="text-sm text-gray-400">Checklist de Otimização de Anúncios (Para os 100 primeiros!).</p>
+                    </div>
+                    <span class="ml-auto font-bold text-gray-500 line-through shrink-0">R$ 29,99</span>
+                </div>
+            </div>
+            <div class="text-center mt-10 pt-8 border-t border-zinc-800">
+                <p class="text-gray-400">Valor total de tudo:</p>
+                <p class="text-4xl text-gray-500 line-through">R$ 149,96</p>
+                <p class="mt-4">Leve tudo hoje por apenas:</p>
+                <p class="text-6xl md:text-8xl font-black text-gold" style={{textShadow: '0 0 20px #ffd700'}}>R$ 79,99</p>
+            </div>
+        </div>
+        <div class="text-center mt-12">
+            <Button 
+                href="#compra"
+                id="cta-value-stack"
+                text="Compre Agora por R$ 79,99"
+                subtitle="Pagamento Único • Acesso Vitalício"
+            />
+        </div>
+    </div>
+</section>

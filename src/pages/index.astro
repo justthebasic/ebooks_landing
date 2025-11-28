@@ -1,0 +1,24 @@
+---
+import Layout from '../layouts/Layout.astro';
+import StickyBar from '../components/react/StickyBar.jsx';
+import Header from '../components/sections/Header.astro';
+import Benefits from '../components/sections/Benefits.astro';
+import ValueStack from '../components/sections/ValueStack.astro';
+import Testimonials from '../components/sections/Testimonials.astro';
+import Guarantee from '../components/sections/Guarantee.astro';
+import FinalCTA from '../components/sections/FinalCTA.astro';
+---
+
+<Layout>
+    <StickyBar client:visible />
+    
+    <Header />
+
+    <main>
+        <Benefits />
+        <ValueStack />
+        <Testimonials />
+        <Guarantee />
+        <FinalCTA />
+    </main>
+</Layout>
